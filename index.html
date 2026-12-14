@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio website</title>
+<meta name="claude:search" content="A one-page freelancer portfolio website for a Marathi and Hindi AI language specialist, with an interactive 3D Three.js hero: a laptop showing an AI evaluation screen, floating Devanagari letter tiles, a chat bubble and an animated voice waveform. Visitors see key numbers, language levels, services with hourly rates, a before-and-after sample of an AI answer review, two sample websites, an experience timeline and contact details. Clean white and black design with yellow accents.">
+<meta name="description" content="Marathi and Hindi AI language specialist: LLM evaluation, translation review, audio and annotation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Mukta:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mute:light-dark(#55554f,#b3b3ab);--plane:light-dark(#d8d8d4,#2a2a28);--card:light-dark(#fff,#222220);--acc:#ffe600;--line:light-dark(#111,#f2f2ee);--bad:light-dark(#d4291f,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk","Mukta",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em;margin-bottom:32px}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.dev{font-family:"Mukta","Nirmala UI",sans-serif}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-size:19px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;background:var(--acc);color:#111;border:2px solid #111;font:800 20px/1 "Mukta",sans-serif;padding-top:3px}
+nav a{text-decoration:none;font-weight:500;padding:10px 2px}
+nav .links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--line);font-weight:700;text-decoration:none;background:var(--bg);transition:transform .15s,box-shadow .15s}
+.btn.y{background:var(--acc);color:#111;border-color:#111}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--line)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(84vh,780px);border-bottom:2px solid var(--line)}
+.hero .txt{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:6px 12px;border:2px solid var(--line)}
+.pill i{width:10px;height:10px;border-radius:50%;background:#1fbf5b;box-shadow:0 0 0 0 #1fbf5b88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #1fbf5b00}100%{box-shadow:0 0 0 0 #1fbf5b00}}
+.hero h3{font-size:clamp(20px,2vw,24px)}
+.hero h3 span{background:var(--acc);color:#111;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:32em}
+.loc{font-size:15px;color:var(--mute)}
+.stage{position:relative;background:var(--plane);border-left:2px solid var(--line);min-height:400px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(light-dark(#00000022,#ffffff18) 1.2px,transparent 1.4px);background-size:22px 22px}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.hint{position:absolute;left:16px;bottom:14px;font-size:14px;color:var(--mute);background:var(--plane);padding:2px 8px}
+
+.stats{background:#111;color:#f2f2ee;border-bottom:2px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.stats div div{padding:28px max(2vw,16px);border-right:1px solid #333}
+.stats div div:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--acc);margin-bottom:8px}
+.stats span{color:#b3b3ab;font-size:15px}
+
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about p{font-size:19px;max-width:36em;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:8px 14px;border:2px solid var(--line);font-weight:500;font-size:15px}
+.lang{display:grid;gap:18px}
+.lang div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-weight:700}
+.lang em{font-style:normal;font-weight:500;color:var(--mute);font-size:15px}
+.lang u{grid-column:1/-1;height:14px;border:2px solid var(--line);display:block;text-decoration:none}
+.lang u s{display:block;height:100%;background:var(--acc);text-decoration:none}
+
+.grey{background:var(--plane);border-block:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--line)}
+.card p{color:var(--mute)}
+.card svg{margin-bottom:4px}
+.price{margin-top:auto;font-size:26px;font-weight:800}
+
+.eval{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line)}
+.ask{grid-column:1/-1;padding:16px 24px;border-bottom:2px solid var(--line);font-weight:500}
+.ask b{margin-right:8px}
+.pane{padding:24px;display:flex;flex-direction:column;gap:16px}
+.pane+.pane{border-left:2px solid var(--line);background:light-dark(#fffbd1,#26250f)}
+.pane header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}
+.score{display:flex;gap:5px;align-items:center;font-size:15px}
+.score i{width:14px;height:14px;border:2px solid var(--line);border-radius:50%}
+.score i.on{background:var(--line)}
+.pane+.pane .score i.on{background:var(--acc);border-color:#111}
+.pane p{font:500 21px/1.75 "Mukta","Nirmala UI",sans-serif}
+mark.bad{background:none;color:inherit;text-decoration:underline wavy var(--bad) 2px;text-underline-offset:7px}
+mark.good{background:var(--acc);color:#111;padding:0 3px}
+.fixes{grid-column:1/-1;border-top:2px solid var(--line)}
+.fixes div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 24px;padding:14px 24px;border-bottom:1px solid var(--plane)}
+.fixes div:last-child{border-bottom:0}
+.fixes .w{font:500 19px/1.5 "Mukta",sans-serif}
+.fixes del{color:var(--bad)}
+.fixes ins{text-decoration:none;font-weight:700}
+.fixes span:last-child{color:var(--mute)}
+.site{padding:0;overflow:hidden}.site .shot{aspect-ratio:16/10;border-bottom:2px solid var(--line);display:block}.site .shot svg{width:100%;height:100%;display:block}.site div{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}.site small{font-size:14px;font-weight:700}.site a.go{font-weight:700;margin-top:auto}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+.tl article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 32px;padding:30px 0;border-top:2px solid var(--line)}
+.tl article:last-child{border-bottom:2px solid var(--line)}
+.tl .yr{font-size:clamp(40px,4.5vw,58px);font-weight:800;line-height:1}
+.tl article:first-child .yr{background:var(--acc);color:#111;align-self:start;justify-self:start;padding:4px 10px}
+.tl small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin:6px 0 12px}
+.tl ul{margin:0;padding-left:20px;color:var(--mute)}
+.tl li{margin-bottom:4px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border:2px solid var(--line);background:var(--card)}
+.steps div{padding:24px;border-right:2px solid var(--line)}
+.steps div:last-child{border-right:0;background:var(--acc);color:#111}
+.steps b{display:block;font-size:46px;line-height:1;margin-bottom:12px}
+.steps p{margin-top:8px}
+
+.contact{background:#111;color:#f2f2ee;text-align:center;position:relative;overflow:hidden}
+.contact::after{content:"अ";position:absolute;right:-2vw;bottom:-14vw;font:800 46vw/1 "Mukta",sans-serif;color:#1d1d1c;pointer-events:none}
+.contact .wrap{position:relative;z-index:1}
+.contact h2{margin-bottom:16px}
+.contact p{color:#b3b3ab;margin-bottom:28px}
+.contact .row{justify-content:center}
+.contact .btn{background:#111;color:#f2f2ee;border-color:#f2f2ee}
+.contact .btn.y{background:var(--acc);color:#111;border-color:var(--acc)}
+.contact .btn:hover{box-shadow:5px 5px 0 var(--acc)}
+.mail{display:inline-flex;margin-top:4px;font-size:clamp(20px,3vw,30px);font-weight:700;color:#f2f2ee;border-bottom:3px solid var(--acc);text-decoration:none;overflow-wrap:anywhere}
+footer{background:#111;color:#8a8a84;font-size:14px;text-align:center;padding:20px 16px;border-top:1px solid #333}
+
+@media(max-width:860px){.hero,.about,.eval{grid-template-columns:minmax(0,1fr)}.stage{border-left:0;border-top:2px solid var(--line);min-height:360px}.pane+.pane{border-left:0;border-top:2px solid var(--line)}.steps div{border-right:0;border-bottom:2px solid var(--line)}.steps div:last-child{border-bottom:0}.stats div div{border-right:0;border-bottom:1px solid #333}.tl article{grid-template-columns:minmax(0,1fr)}.fixes div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.card:hover{transform:none}.pill i{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i>म</i><span id="navName">Your Name</span></b><span class="links row"><a href="#about">About</a><a href="#services">Services</a><a href="#sample">Sample</a><a href="#sites">Websites</a><a href="#work">Experience</a></span><a class="btn y" href="#contact">Hire me</a></div></nav>
+
+<header class="hero">
+  <div class="txt">
+    <span class="pill"><i></i><span id="avail">Available for new projects</span></span>
+    <h1 id="hName">Your Name</h1>
+    <h3><span id="hRole">Freelance specialist</span></h3>
+    <p class="lead" id="hTag"></p>
+    <div class="row"><a class="btn y" href="#sample">See a work sample</a><a class="btn" href="#contact">Contact me</a></div>
+    <p class="loc" id="hLoc"></p>
+  </div>
+  <div class="stage"><canvas id="scene" aria-label="Interactive 3D scene: a laptop with floating Marathi letters and a voice waveform"></canvas><span class="hint">Move your mouse or drag to rotate</span></div>
+</header>
+
+<section class="stats"><div class="wrap" id="stats"></div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div><h2>About me</h2><p id="aboutTxt"></p><div class="tags" id="skills"></div></div>
+  <div><h3 style="margin-bottom:22px">Languages</h3><div class="lang" id="langs"></div></div>
+</div></section>
+
+<section class="band grey" id="services"><div class="wrap"><h2 id="svcT">Services</h2><div class="grid" id="svc"></div></div></section>
+
+<section class="band" id="sample"><div class="wrap"><h2 id="smT">Work sample</h2><div class="eval" id="eval"></div><p class="note" id="smN"></p></div></section>
+
+<section class="band grey" id="sites"><div class="wrap"><h2 id="siteT">Website samples</h2><div class="grid" id="sitesG"></div><p class="note" id="siteN"></p></div></section>
+
+<section class="band" id="work"><div class="wrap"><h2 id="workT">Experience</h2><div class="tl" id="tl"></div></div></section>
+
+<section class="band grey"><div class="wrap"><h2 id="stepsT">How we work together</h2><div class="steps" id="steps"></div></div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 id="conT">Let's work together</h2>
+  <p id="conP">Tell me about your project.</p>
+  <div class="row" id="links"></div>
+  <div id="mailBox"></div>
+</div></section>
+<footer id="foot"></footer>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const C = window.CONFIG || {};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const set = (id, v) => { if (v) $(id).textContent = v; };
+
+set('navName', C.name); set('hName', C.name); set('hRole', C.role); set('hTag', C.tagline);
+set('hLoc', C.location); set('avail', C.available); set('aboutTxt', C.about);
+set('svcT', C.servicesTitle); set('workT', C.workTitle); set('stepsT', C.stepsTitle); set('conT', C.contactTitle); set('conP', C.contactText);
+if (C.name) document.title = C.name + ' · ' + (C.role || 'Portfolio');
+
+$('stats').innerHTML = (C.stats || []).map(s => `<div><b>${esc(s.num)}</b><span>${esc(s.label)}</span></div>`).join('');
+$('skills').innerHTML = (C.skills || []).map(s => `<span>${esc(s)}</span>`).join('');
+$('langs').innerHTML = (C.languages || []).map(l => `<div><span>${esc(l.name)}</span><em>${esc(l.level)}</em><u><s style="width:${Math.max(0, Math.min(100, +l.pct || 0))}%"></s></u></div>`).join('');
+
+const svcIcons = [
+  '<svg width="44" height="44" viewBox="0 0 44 44"><rect x="3" y="7" width="26" height="18" fill="var(--acc)" stroke="var(--line)" stroke-width="2.5"/><rect x="15" y="19" width="26" height="18" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/><path d="M21 28l4 4 9-9" fill="none" stroke="var(--line)" stroke-width="3"/></svg>',
+  '<svg width="44" height="44" viewBox="0 0 44 44"><rect x="3" y="5" width="22" height="22" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/><text x="14" y="21" text-anchor="middle" font-size="15" font-weight="800" fill="var(--line)" font-family="Hanken Grotesk">A</text><rect x="19" y="17" width="22" height="22" fill="var(--acc)" stroke="var(--line)" stroke-width="2.5"/><text x="30" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#111" font-family="Mukta">अ</text></svg>',
+  '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 22h4M12 14v16M18 8v28M24 16v12M30 10v24M36 18v8M40 22h2" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><path d="M18 8v28" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>',
+  '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 6h20l16 16-18 18L4 24z" fill="var(--acc)" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="15" r="3" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/></svg>'
+];
+$('svc').innerHTML = (C.services || []).map((s, i) => `<div class="card">${svcIcons[i % svcIcons.length]}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><div class="price">${esc(s.price)}</div></div>`).join('');
+
+/* sample review */
+const S = C.sample;
+if (S) {
+  set('smT', S.title); set('smN', S.note);
+  const mark = (txt, key, cls) => { let h = esc(txt); (S.fixes || []).forEach(f => { const k = esc(f[key]); if (k) h = h.replace(k, `<mark class="${cls}">${k}</mark>`); }); return h; };
+  const dots = n => Array.from({ length: S.scoreMax || 7 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  $('eval').innerHTML =
+    `<div class="ask"><b>Prompt</b>${esc(S.prompt)}</div>` +
+    `<div class="pane"><header><span>AI answer</span><span class="score">${dots(S.scoreBefore)} ${esc(S.scoreBefore)}/${esc(S.scoreMax)}</span></header><p lang="mr">${mark(S.before, 'wrong', 'bad')}</p></div>` +
+    `<div class="pane"><header><span>My corrected version</span><span class="score">${dots(S.scoreAfter)} ${esc(S.scoreAfter)}/${esc(S.scoreMax)}</span></header><p lang="mr">${mark(S.after, 'right', 'good')}</p></div>` +
+    `<div class="fixes">${(S.fixes || []).map(f => `<div><span class="w" lang="mr"><del>${esc(f.wrong)}</del> → <ins>${esc(f.right)}</ins></span><span>${esc(f.why)}</span></div>`).join('')}</div>`;
+} else { $('sample').remove(); }
+
+const shots = {
+  mithai: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#f28c00"/><rect width="320" height="22" fill="#7a1e2c"/><circle cx="18" cy="11" r="6" fill="#f28c00"/><rect x="230" y="5" width="72" height="12" rx="6" fill="#f28c00"/><text x="18" y="66" font-family="Mukta,Nirmala UI,sans-serif" font-weight="800" font-size="20" fill="#2a1015">घरच्या चवीची</text><text x="18" y="90" font-family="Mukta,Nirmala UI,sans-serif" font-weight="800" font-size="20" fill="#2a1015">पारंपरिक मिठाई</text><rect x="18" y="104" width="120" height="6" rx="3" fill="#2a1015" opacity=".35"/><rect x="18" y="116" width="96" height="6" rx="3" fill="#2a1015" opacity=".35"/><rect x="18" y="136" width="70" height="20" rx="10" fill="#7a1e2c"/><ellipse cx="235" cy="140" rx="70" ry="26" fill="#eef0f3"/><path d="M205 142c-12 0-16-8-14-15 3-10 11-18 14-24 3 6 11 14 14 24 2 7-2 15-14 15z" fill="#fff8ec"/><circle cx="245" cy="128" r="14" fill="#f6a313"/><circle cx="268" cy="136" r="12" fill="#e8920c"/></svg>',
+  yoga: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2760"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><rect width="320" height="200" fill="#2b1736"/><rect width="320" height="22" fill="#2b1736"/><rect x="232" y="5" width="70" height="12" rx="6" fill="#ff7aa8"/><text x="16" y="62" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="17" fill="#fff">Start your day with</text><text x="16" y="82" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="17" fill="#fff">30 calm minutes</text><rect x="16" y="96" width="120" height="6" rx="3" fill="#e6d6ec" opacity=".5"/><rect x="16" y="120" width="76" height="20" rx="10" fill="#ff7aa8"/><rect x="180" y="34" width="128" height="166" fill="url(#ys)"/><circle cx="244" cy="140" r="44" fill="#ffb44a"/><path d="M180 160q40-16 80-4t48-4v48H180z" fill="#6b2f6a"/><g fill="#2b1736"><circle cx="244" cy="96" r="6"/><path d="M240 103h8l2 26h-12z"/><path d="M242 128h5l-1 44h-5z"/></g></svg>'
+};
+const W = C.websites || [];
+if (W.length) {
+  set('siteT', C.websitesTitle); set('siteN', C.websitesNote);
+  $('sitesG').innerHTML = W.map(w => `<div class="card site"><a class="shot" href="${esc(w.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(w.title)}">${shots[w.look] || shots.mithai}</a><div><small>${esc(w.type)}</small><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p><a class="go" href="${esc(w.link)}" target="_blank" rel="noopener">Open website →</a></div></div>`).join('');
+} else { $('sites').remove(); }
+
+$('tl').innerHTML = (C.experience || []).map(e => `<article><div class="yr">${esc(e.year)}</div><div><h3>${esc(e.title)}</h3><small>${esc(e.org)}</small><ul>${(e.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></article>`).join('');
+$('steps').innerHTML = (C.steps || []).map((s, i) => `<div><b>${i + 1}</b><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+
+const L = C.links || {};
+$('links').innerHTML = [['upwork', 'Hire me on Upwork', 'btn y'], ['github', 'GitHub', 'btn'], ['linkedin', 'LinkedIn', 'btn']]
+  .filter(([k]) => L[k]).map(([k, t, c]) => `<a class="${c}" href="${esc(L[k])}" target="_blank" rel="noopener">${t}</a>`).join('');
+if (C.email) $('mailBox').innerHTML = `<a class="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
+$('foot').textContent = '© ' + new Date().getFullYear() + ' ' + (C.name || '') + '. Built with HTML, CSS and Three.js.';
+
+/* ---------- Three.js hero scene ---------- */
+const cv = $('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEV = '"Mukta","Nirmala UI","Noto Sans Devanagari",sans-serif';
+
+const build = () => {
+  const T = window.THREE;
+  if (!T || !cv) return;
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(35, 1, 0.1, 100);
+  cam.position.set(0, 3.4, 10);
+  cam.lookAt(0, 1.2, 0);
+
+  scene.add(new T.HemisphereLight(0xffffff, 0x8a8a84, 0.8));
+  const sun = new T.DirectionalLight(0xffffff, 0.85);
+  sun.position.set(-4, 8, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 });
+  scene.add(sun);
+
+  const ground = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.18 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true;
+  scene.add(ground);
+
+  const mat = (c, r = 0.5, m = 0.1) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+  const dark = mat(0x1b1b1a, 0.4, 0.3), body = mat(0xbfc0bc, 0.35, 0.55), yel = mat(0xffe600, 0.45), white = mat(0xffffff, 0.45);
+  const texOf = cnv => { const t = new T.CanvasTexture(cnv); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
+
+  /* laptop screen: an AI answer review */
+  const tc = document.createElement('canvas'); tc.width = 1024; tc.height = 640;
+  const g = tc.getContext('2d');
+  const SL = C.screen || ['Marathi & Hindi', 'AI data, done right.', 'Hire me'];
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, 640);
+  g.fillStyle = '#111'; g.fillRect(0, 0, 1024, 64);
+  g.fillStyle = '#ffe600'; g.fillRect(28, 16, 32, 32);
+  g.fillStyle = '#fff'; g.font = 'bold 26px "Hanken Grotesk",sans-serif'; g.fillText(C.name || 'Portfolio', 76, 42);
+  g.fillStyle = '#111'; g.font = '800 58px "Hanken Grotesk",sans-serif';
+  g.fillText(SL[0], 48, 150, 500); g.fillText(SL[1], 48, 218, 500);
+  g.fillStyle = '#ffe600'; g.fillRect(48, 252, 210, 62); g.strokeStyle = '#111'; g.lineWidth = 5; g.strokeRect(48, 252, 210, 62);
+  g.fillStyle = '#111'; g.font = 'bold 28px "Hanken Grotesk",sans-serif'; g.textAlign = 'center'; g.fillText(SL[2] || 'Hire me', 153, 293, 190); g.textAlign = 'left';
+  g.font = `700 52px ${DEV}`; g.fillText('नमस्कार! शुभेच्छा', 48, 410, 500);
+  g.fillStyle = '#d8d8d4'; g.fillRect(48, 450, 470, 12); g.fillRect(48, 480, 380, 12); g.fillRect(48, 510, 430, 12);
+  const card = (y, label, good) => {
+    g.fillStyle = good ? '#ffe600' : '#f0f0ec'; g.fillRect(580, y, 400, 190);
+    g.strokeStyle = '#111'; g.lineWidth = 4; g.strokeRect(580, y, 400, 190);
+    g.fillStyle = '#111'; g.font = 'bold 26px "Hanken Grotesk",sans-serif'; g.fillText(label, 604, y + 42);
+    g.fillStyle = good ? '#111' : '#b9b9b4'; [70, 104, 138].forEach((d, i) => g.fillRect(604, y + d, [300, 340, 240][i], 14));
+    g.beginPath(); g.arc(930, y + 34, 22, 0, 7); g.fillStyle = good ? '#111' : '#d4291f'; g.fill();
+    g.strokeStyle = good ? '#ffe600' : '#fff'; g.lineWidth = 6; g.beginPath();
+    if (good) { g.moveTo(918, y + 34); g.lineTo(927, y + 44); g.lineTo(943, y + 24); } else { g.moveTo(920, y + 24); g.lineTo(940, y + 44); g.moveTo(940, y + 24); g.lineTo(920, y + 44); }
+    g.stroke();
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(612 + i * 30, y + 168, 9, 0, 7); g.fillStyle = i < (good ? 7 : 3) ? '#111' : '#fff'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#111'; g.stroke(); }
+  };
+  card(100, 'Response A', false); card(320, 'Response B', true);
+  const screenTex = texOf(tc);
+
+  /* laptop */
+  const laptop = new T.Group();
+  const base = new T.Mesh(new T.BoxGeometry(4.2, 0.16, 2.8), body); base.castShadow = true; laptop.add(base);
+  const keys = new T.Mesh(new T.BoxGeometry(3.6, 0.02, 1.3), dark); keys.position.set(0, 0.09, -0.35); laptop.add(keys);
+  const pad = new T.Mesh(new T.BoxGeometry(1.2, 0.02, 0.7), mat(0xa9aaa6, 0.3, 0.5)); pad.position.set(0, 0.09, 0.85); laptop.add(pad);
+  const lid = new T.Group(); lid.position.set(0, 0.08, -1.4); lid.rotation.x = -0.28;
+  const lidBox = new T.Mesh(new T.BoxGeometry(4.2, 2.75, 0.12), body); lidBox.position.y = 1.375; lidBox.castShadow = true; lid.add(lidBox);
+  const bezel = new T.Mesh(new T.PlaneGeometry(4.0, 2.55), dark); bezel.position.set(0, 1.375, 0.061); lid.add(bezel);
+  const screen = new T.Mesh(new T.PlaneGeometry(3.8, 2.375), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false })); screen.position.set(0, 1.375, 0.065); lid.add(screen);
+  laptop.add(lid);
+  laptop.position.y = -0.5;
+
+  const root = new T.Group(); root.add(laptop); scene.add(root);
+
+  /* voice waveform ring */
+  const bars = [];
+  const barGeo = new T.BoxGeometry(0.11, 1, 0.11);
+  for (let i = 0; i < 44; i++) {
+    const a = (i / 44) * Math.PI * 2;
+    const b = new T.Mesh(barGeo, i % 4 === 0 ? yel : dark);
+    b.position.set(Math.cos(a) * 3.15, 0, Math.sin(a) * 2.35);
+    b.castShadow = true; b.userData.k = i;
+    root.add(b); bars.push(b);
+  }
+
+  /* floating Devanagari letter tiles */
+  const tile = (ch, bg, fg) => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d');
+    x.fillStyle = bg; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = fg; x.font = `800 ${ch.length > 1 ? 150 : 180}px ${DEV}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(ch, 128, 150);
+    const face = new T.MeshStandardMaterial({ map: texOf(c), roughness: 0.5 });
+    const side = mat(fg === '#111' ? 0x111111 : 0xffe600, 0.5);
+    return new T.Mesh(new T.BoxGeometry(0.95, 0.95, 0.2), [side, side, side, side, face, face]);
+  };
+  const LT = C.letters || ['म', 'अ', 'ह', 'क', 'श्र'];
+  const spots = [
+    [-3.1, 2.7, 0.4, '#ffe600', '#111'], [3.0, 3.0, -0.4, '#111', '#ffe600'], [3.2, 0.9, 1.4, '#fff', '#111'],
+    [-3.3, 0.7, 1.5, '#fff', '#111'], [1.6, 3.7, -1.4, '#ffe600', '#111']
+  ];
+  const floaters = LT.slice(0, spots.length).map((ch, i) => {
+    const [x, y, z, bg, fg] = spots[i];
+    const m = tile(ch, bg, fg); m.position.set(x, y, z); m.castShadow = true;
+    scene.add(m);
+    return { m, y, ph: i * 1.3, rz: (i % 2 ? 1 : -1) * 0.12 };
+  });
+
+  /* chat bubble with a check mark */
+  const sh = new T.Shape(); const w = 1.4, h = 0.9, r = 0.22;
+  sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(-0.15, -h / 2); sh.lineTo(-0.45, -h / 2 - 0.35); sh.lineTo(-0.4, -h / 2);
+  sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+  sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const bubble = new T.Group();
+  const bMesh = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3 }), white);
+  bMesh.castShadow = true; bubble.add(bMesh);
+  const tick1 = new T.Mesh(new T.BoxGeometry(0.3, 0.11, 0.06), dark); tick1.position.set(-0.17, -0.04, 0.25); tick1.rotation.z = -0.8; bubble.add(tick1);
+  const tick2 = new T.Mesh(new T.BoxGeometry(0.62, 0.11, 0.06), dark); tick2.position.set(0.1, 0.06, 0.25); tick2.rotation.z = 0.85; bubble.add(tick2);
+  bubble.position.set(-1.7, 3.6, -0.6);
+  scene.add(bubble);
+
+  /* interaction */
+  let tx = 0, ty = 0, spin = 0, drag = null, vel = 0;
+  const stage = cv.parentElement;
+  stage.addEventListener('pointermove', e => {
+    const rc = stage.getBoundingClientRect();
+    tx = (e.clientX - rc.left) / rc.width - 0.5; ty = (e.clientY - rc.top) / rc.height - 0.5;
+    if (drag !== null) { const d = (e.clientX - drag) * 0.01; spin += d; vel = d; drag = e.clientX; }
+  });
+  stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  cv.addEventListener('pointerdown', e => { drag = e.clientX; cv.style.cursor = 'grabbing'; cv.setPointerCapture(e.pointerId); });
+  const up = () => { drag = null; cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+  const size = () => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H;
+    cam.position.z = W / H < 1 ? 14 : 10.5;
+    cam.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+  let vis = true;
+  const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(stage);
+
+  const clock = new T.Clock();
+  let ry = -0.3, rx = 0;
+  const loop = () => {
+    const t = reduce ? 0 : clock.getElapsedTime();
+    if (vis) {
+      if (drag === null) { spin += vel; vel *= 0.94; }
+      ry += ((-0.3 + tx * 0.6 + Math.sin(t * 0.35) * 0.15 + spin) - ry) * 0.06;
+      rx += (ty * 0.22 - rx) * 0.06;
+      root.rotation.y = ry; root.rotation.x = rx;
+      bars.forEach(b => {
+        const k = b.userData.k;
+        const hgt = 0.25 + Math.abs(Math.sin(t * 3 + k * 0.55) * Math.sin(t * 1.3 + k * 0.21)) * 1.1 + (reduce ? Math.abs(Math.sin(k)) * 0.6 : 0);
+        b.scale.y = hgt; b.position.y = -0.62 + hgt / 2;
+      });
+      floaters.forEach((f, i) => {
+        f.m.position.y = f.y + Math.sin(t * 0.9 + f.ph) * 0.18;
+        f.m.rotation.y = Math.sin(t * 0.6 + f.ph) * 0.45 + tx * 0.5;
+        f.m.rotation.z = f.rz + Math.sin(t * 0.7 + i) * 0.06;
+      });
+      bubble.position.y = 3.6 + Math.sin(t * 1.1) * 0.15;
+      bubble.rotation.y = Math.sin(t * 0.5) * 0.3 + tx * 0.4;
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(loop);
+  };
+  loop();
+};
+
+const fontsReady = document.fonts ? Promise.race([
+  Promise.all([document.fonts.load('800 100px Mukta', 'मअहकश्र'), document.fonts.load('800 40px "Hanken Grotesk"', 'Aa')]),
+  new Promise(r => setTimeout(r, 2500))
+]).catch(() => {}) : Promise.resolve();
+fontsReady.then(build);
+}
+</script>
+</body>
+</html>
